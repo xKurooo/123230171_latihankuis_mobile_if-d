@@ -1,6 +1,9 @@
 # lat_kuis
 
-A new Flutter project.
+Latihan Kuis Praktikum Teknologi dan Pemrograman Mobile IF-D
+
+Aziz Surya Pradana
+1232301781
 
 ## Getting Started
 
