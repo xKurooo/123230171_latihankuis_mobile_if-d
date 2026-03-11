@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../models/DataGame.dart';
+import '../models/menu_model.dart';
 
 class DetailPage extends StatefulWidget {
-  final GameData game; // Menerima data game dari HomePage
+  final MenuModel menu; // Menerima data menu dari HomePage
 
-  const DetailPage({super.key, required this.game});
+  const DetailPage({super.key, required this.menu});
 
   @override
   State<DetailPage> createState() => _DetailPageState();
@@ -14,16 +14,25 @@ class _DetailPageState extends State<DetailPage> {
   // State untuk tombol like
   bool _isLiked = false;
 
+  // Controller untuk TextField review
+  final TextEditingController _reviewController = TextEditingController();
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final game = widget.game;
+    final menu = widget.menu;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1B2838),
+        backgroundColor: const.fromARGB(255, 91, 200, 41),
         foregroundColor: Colors.white,
-        title: Text(game.title),
+        title: Text(menu.name),
         // Tombol back otomatis ada karena pakai Navigator.push
       ),
       body: SingleChildScrollView(
@@ -33,13 +42,13 @@ class _DetailPageState extends State<DetailPage> {
             // Header dengan gambar game
             Container(
               width: double.infinity,
-              color: const Color(0xFF1B2838),
+              color: const.fromARGB(255, 91, 200, 41),
               child: Column(
                 children: [
                   // Gambar visualisasi game
                   ClipRRect(
                     child: Image.network(
-                      game.imageUrl,
+                      menu.image,
                       width: double.infinity,
                       height: 220,
                       fit: BoxFit.cover,
@@ -49,7 +58,7 @@ class _DetailPageState extends State<DetailPage> {
                         return Container(
                           width: double.infinity,
                           height: 220,
-                          color: const Color(0xFF1B2838),
+                          color: const.fromARGB(255, 91, 200, 41),
                           child: const Center(
                             child: CircularProgressIndicator(
                               color: Colors.white,
@@ -62,12 +71,12 @@ class _DetailPageState extends State<DetailPage> {
                         return Container(
                           width: double.infinity,
                           height: 220,
-                          color: const Color(0xFF1B2838),
+                          color: const.fromARGB(255, 91, 200, 41),
                           child: const Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                Icons.videogame_asset,
+                                Icons.food_bank,
                                 size: 60,
                                 color: Colors.white,
                               ),
@@ -83,13 +92,13 @@ class _DetailPageState extends State<DetailPage> {
                     ),
                   ),
 
-                  // Judul dan badge genre
+                  // Judul
                   Padding(
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       children: [
                         Text(
-                          game.title,
+                          menu.name,
                           style: const TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -97,24 +106,6 @@ class _DetailPageState extends State<DetailPage> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        // Badge genre
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            game.genre,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -143,10 +134,10 @@ class _DetailPageState extends State<DetailPage> {
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.star, color: Colors.amber),
+                            const Icon(Icons.favorite, color: Colors.amber),
                             const SizedBox(width: 6),
                             Text(
-                              '${game.rating} / 10',
+                              '${menu.totalLike} Likes',
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -202,14 +193,6 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Info Developer
-                  _buildInfoRow(Icons.code, 'Developer', game.developer),
-                  const SizedBox(height: 12),
-
-                  // Info Platform
-                  _buildInfoRow(Icons.devices, 'Platform', game.platform),
-                  const SizedBox(height: 24),
-
                   // Deskripsi
                   const Text(
                     'Deskripsi',
@@ -217,11 +200,84 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    game.description,
+                    menu.desc,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey[700],
                       height: 1.5,
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  const Text(
+                    'Review Terakhir',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    menu.lastReview,
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[700],
+                      height: 1.5,
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  // Form input review
+                  TextField(
+                    controller: _reviewController,
+                    decoration: const InputDecoration(
+                      fillColor: Color.fromARGB(255, 91, 200, 41),
+                      labelText: 'Tulis review Anda',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        borderSide: BorderSide(
+                          color: Color.fromARGB(255, 91, 200, 41),
+                          width: 2,
+                        ),
+                      ),
+                    ),
+                    maxLines: 3,
+                  ),
+                  
+                  const SizedBox(height: 8),
+                  
+                  //button kirim review
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_reviewController.text.isNotEmpty) {
+                        menu.lastReview = _reviewController.text;
+                        _reviewController.clear();
+                        setState(() {});
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Review berhasil dikirim!'),
+                            backgroundColor: Color.fromARGB(255, 91, 200, 41),
+                          ),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Silakan tulis review terlebih dahulu!'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                    },
+                    child: const Text('Kirim Review'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const.fromARGB(255, 91, 200, 41),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        side: BorderSide(
+                          color: const.fromARGB(255, 91, 200, 41),
+                          width: 2,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -230,29 +286,6 @@ class _DetailPageState extends State<DetailPage> {
           ],
         ),
       ),
-    );
-  }
-
-  // Widget helper untuk menampilkan info (icon + label + value)
-  Widget _buildInfoRow(IconData icon, String label, String value) {
-    return Row(
-      children: [
-        Icon(icon, color: const Color(0xFF1B2838), size: 24),
-        const SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              style: TextStyle(fontSize: 12, color: Colors.grey[500]),
-            ),
-            Text(
-              value,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
-      ],
     );
   }
 }

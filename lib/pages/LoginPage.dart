@@ -22,7 +22,7 @@ class _LoginPageState extends State<LoginPage> {
 
   // ====== GANTI SESUAI DATA KAMU ======
   final String _validUsername = 'aziz'; // Nama panggilan
-  final String _validPassword = '123'; // 3 digit terakhir NIM
+  final String _validPassword = '171'; // 3 digit terakhir NIM
   // =====================================
 
   void _login() {
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1B2838),
+      backgroundColor: const Color.fromARGB(255, 91, 200, 41),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(32),
@@ -90,10 +90,10 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Icon / Logo
-              const Icon(Icons.videogame_asset, size: 80, color: Colors.white),
+              const Icon(Icons.food_bank, size: 80, color: Colors.white),
               const SizedBox(height: 16),
               const Text(
-                'Game App',
+                'EMBEGE',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
@@ -168,7 +168,7 @@ class _LoginPageState extends State<LoginPage> {
                       ElevatedButton(
                         onPressed: _login,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1B2838),
+                          backgroundColor: const Color.fromARGB(255, 91, 200, 41),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(

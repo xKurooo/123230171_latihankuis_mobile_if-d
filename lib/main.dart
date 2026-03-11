@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         // Warna utama: dark navy (terinspirasi dari referensi)
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1B2838),
+          seedColor: const Color.fromARGB(255, 91, 200, 41),
           brightness: Brightness.light,
         ),
         useMaterial3: true,
